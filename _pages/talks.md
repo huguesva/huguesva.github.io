@@ -8,6 +8,21 @@ nav_order: 2
 
 <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
 
+## 2026
+
+<article class="talk-card">
+  <img src="{{ '/assets/img/talks/semot_thumb.jpg' | relative_url }}" alt="Grid of one-step ImageNet samples generated with different featurizers" loading="lazy">
+  <div>
+    <h3>Generate in Reconstruction Space, Match in Semantic Space: Transport Geometry for One-Step Generation</h3>
+    <p class="resource-links">
+      <a href="{{ '/assets/pdf/posters/SemOT.pdf' | relative_url }}">Poster</a>
+    </p>
+    <ul class="talk-venues">
+      <li><time datetime="2026-12">December 2026</time> · NeurIPS 2026</li>
+    </ul>
+  </div>
+</article>
+
 ## 2025
 
 <article class="talk-card">
