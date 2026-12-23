@@ -12,7 +12,6 @@ profile:
   more_info:
 
 selected_papers: true
-open_source: true
 social: true
 
 latest_posts:
