@@ -9,4 +9,5 @@ repos:
       - id: check-yaml
       - id: check-added-large-files
         # The citation-artifact check enforces Scholar's 5 MB limit for this PDF.
-        exclude: '^blog/2026/world-models/world-models\.pdf$'
+        # Posters are print-size PDFs and stay at full resolution.
+        exclude: '^(blog/2026/world-models/world-models\.pdf|assets/pdf/posters/.*\.pdf)$'
