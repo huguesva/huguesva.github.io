@@ -8,21 +8,6 @@ nav_order: 2
 
 <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
 
-## 2026
-
-<article class="talk-card">
-  <img src="{{ '/assets/img/talks/semot_thumb.jpg' | relative_url }}" alt="Grid of one-step ImageNet samples generated with different featurizers" loading="lazy">
-  <div>
-    <h3>Generate in Reconstruction Space, Match in Semantic Space: Transport Geometry for One-Step Generation</h3>
-    <p class="resource-links">
-      <a href="{{ '/assets/pdf/posters/SemOT.pdf' | relative_url }}">Poster</a>
-    </p>
-    <ul class="talk-venues">
-      <li><time datetime="2026-12">December 2026</time> · NeurIPS 2026</li>
-    </ul>
-  </div>
-</article>
-
 ## 2025
 
 <article class="talk-card">
@@ -31,7 +16,6 @@ nav_order: 2
     <h3>Joint Embedding vs Reconstruction: Which Paradigm to Choose for Pretraining?</h3>
     <p class="resource-links">
       <a href="{{ '/assets/pdf/slides/JE_vs_RC.pdf' | relative_url }}">Slides</a>
-      <a href="{{ '/assets/pdf/posters/JE_vs_RC.pdf' | relative_url }}">Poster</a>
     </p>
     <ul class="talk-venues">
       <li><time datetime="2025-12">December 2025</time> · NeurIPS 2025, San Diego</li>
@@ -76,7 +60,6 @@ nav_order: 2
     <h3>Affinity Matrices with Symmetric Optimal Transport</h3>
     <p class="resource-links">
       <a href="{{ '/assets/pdf/slides/snekhorn_long.pdf' | relative_url }}">Slides</a>
-      <a href="{{ '/assets/pdf/posters/SNEkhorn.pdf' | relative_url }}">Poster</a>
     </p>
     <ul class="talk-venues">
       <li><time datetime="2023-12">December 2023</time> · NeurIPS 2023, New Orleans</li>
@@ -95,7 +78,6 @@ nav_order: 2
     <h3>Graph Coupling for Dimensionality Reduction</h3>
     <p class="resource-links">
       <a href="{{ '/assets/pdf/slides/mlsp_GC.pdf' | relative_url }}">Slides</a>
-      <a href="{{ '/assets/pdf/posters/Poster_Neurips2022.pdf' | relative_url }}">Poster</a>
     </p>
     <ul class="talk-venues">
       <li><time datetime="2022-11">November 2022</time> · NeurIPS 2022, New Orleans</li>
