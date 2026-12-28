@@ -119,7 +119,7 @@ $$
 
 </div>
 
-The actions serve only as training labels for this head: they never enter the encoder or the JEPA predictor, so the representation is still evaluated from images alone. Inverse models have a long history in control and motor learning<d-cite key="lynch2017modern,slotine1987adaptive,kawato1987hierarchical,jordan1992forward"></d-cite>. Closer to our use, they have shaped visual features for robot poking<d-cite key="agrawal2016poking"></d-cite> and curiosity-driven exploration<d-cite key="pathak2017curiosity"></d-cite>.
+The actions serve only as training labels for this head: they never enter the encoder or the JEPA predictor, so the representation is still evaluated from images alone. Inverse models have a long history in control and motor learning<d-cite key="kawato1987hierarchical,jordan1992forward"></d-cite>.
 
 <figure class="jepa-comparison">
 <img src="{{ '/assets/img/blog-jepa-robotics/recovery-losses.gif' | relative_url }}" width="1024" height="536" alt="The same three kitchen demonstrations: video, JEPA, JEPA with a reconstruction term, and JEPA with an inverse dynamics term" loading="lazy">
@@ -174,7 +174,7 @@ The encoder minimizes the JEPA loss well and still loses much of the robot infor
 
 ## Conclusion
 
-The JEPA loss keeps the features that are easiest to predict. In robot videos, many of them belong to a background that matters little for manipulation. Extra terms can counter this bias, for instance an inverse dynamics loss, a standard tool in control that leads the encoder to keep what the robot's actions change<d-cite key="islam2023acro,cui2024dynamo"></d-cite>.
+The JEPA loss keeps the features that are easiest to predict. In robot videos, many of them belong to a background that matters little for manipulation. Extra terms can counter this bias, for instance an inverse dynamics loss, a standard tool in control that leads the encoder to keep what the robot's actions change<d-cite key="pathak2017curiosity,agrawal2016poking"></d-cite>.
 
 **JEPA is not a universal objective.** Before choosing it, it is worth checking which features are predictable in the data and whether the task needs them. When the most useful content is also the content that changes fastest, as in manipulation, it is better to start from an objective whose bias matches the task than to correct JEPA with extra terms. Our previous post, [Feature Selection in World Models: A Spectral View]({{ '/blog/2026/world-models/' | relative_url }}), compares five world-model objectives and the features each one keeps.
 
