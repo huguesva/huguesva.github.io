@@ -176,7 +176,7 @@ The encoder minimizes the JEPA loss well and still loses much of the robot infor
 
 The JEPA loss keeps the features that are easiest to predict. In robot videos, many of them belong to a background that matters little for manipulation. Extra terms can counter this bias, for instance an inverse dynamics loss, a standard tool in control that leads the encoder to keep what the robot's actions change<d-cite key="islam2023acro,cui2024dynamo"></d-cite>.
 
-**JEPA is not a universal objective.** Before choosing it, it is worth checking which features are predictable in the data and whether the task needs them. When the most useful content is also the content that changes fastest, as in manipulation, an objective whose bias matches the task is a better starting point than JEPA patched after the fact. Our previous post, [Feature Selection in World Models: A Spectral View]({{ '/blog/2026/world-models/' | relative_url }}), compares five world-model objectives and the features each one keeps.
+**JEPA is not a universal objective.** Before choosing it, it is worth checking which features are predictable in the data and whether the task needs them. When the most useful content is also the content that changes fastest, as in manipulation, it is better to start from an objective whose bias matches the task than to correct JEPA with extra terms. Our previous post, [Feature Selection in World Models: A Spectral View]({{ '/blog/2026/world-models/' | relative_url }}), compares five world-model objectives and the features each one keeps.
 
 Configurations, training and evaluation code, and the scripts that produce every figure are in the [accompanying repository](https://github.com/huguesva/jepa-robotics-blog-reproduction).
 
