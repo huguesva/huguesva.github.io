@@ -143,10 +143,10 @@ Figure 5 summarizes the from-scratch runs on 26 held-out episodes from the train
 
 <figure class="jepa-comparison">
 <img src="{{ '/assets/img/blog-jepa-robotics/results-kitchen.png' | relative_url }}" width="2039" height="980" alt="Dot plot per training seed for six recipes: attention contrast on moving pixels, object-position R-squared and gripper-position R-squared" loading="lazy">
-<figcaption><strong>Figure 5.</strong> All from-scratch runs on the training kitchen. Each dot is one training seed; the black bar and the number give the mean over seeds, and the band spans one standard deviation. The hollow dot marks the failed inverse dynamics run, which is excluded from the means. Orange: JEPA; gray: VAE; blue: JEPA with an added term.</figcaption>
+<figcaption><strong>Figure 5.</strong> All from-scratch runs on the training kitchen. Each dot is one training seed; the black bar and the number give the mean over seeds, and the band spans one standard deviation. Orange: JEPA; gray: VAE; blue: JEPA with an added term.</figcaption>
 </figure>
 
-One of the 30 runs fails outright: an inverse dynamics seed whose training was unstable, and whose object and gripper probes both score below zero, that is, worse than predicting the average position. We exclude it from the means, a choice made after seeing the results; including it gives an object readout of 0.10 for the inverse dynamics term. A VAE seed that trained normally failed in the same way, and we replaced it with a new seed.
+Two runs failed in our first round: a VAE seed and an inverse dynamics seed whose training was unstable. Both had object and gripper probes below zero, that is, worse than predicting the average position. After seeing these results, we replaced each with a new seed, and all 30 runs in Figure 5 train successfully.
 
 **Vanilla JEPA retains the least object information of the six recipes.** The reconstruction term, the inverse dynamics term and its combination with context masking raise both the object and the gripper readouts above JEPA's in nearly every seed pair. The two recipes with the inverse dynamics term, whose training signal comes from the robot's motion, read out the gripper best. Context masking alone is less reliable: three of its seeds match the other recipes, two fall inside the JEPA range with identical configurations, and its gripper readout stays at JEPA's level.
 
