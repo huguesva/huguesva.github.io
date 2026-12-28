@@ -1,0 +1,63 @@
+/* Layout for the JEPA robotics post. This stylesheet is linked only from
+   that post, so the rules below (including the byline tweak) do not affect
+   any other page. */
+
+/* Blog bylines show authors and dates without an affiliation column. */
+.distill d-byline .byline {
+  grid-template-columns: 1fr 1fr;
+}
+
+.distill d-byline .authors-affiliations {
+  grid-column-end: span 1;
+  grid-template-columns: 1fr;
+  margin-bottom: 0;
+}
+
+.distill d-byline .authors-affiliations > h3:nth-of-type(2),
+.distill d-byline .affiliation {
+  display: none;
+}
+
+/* Figures: full-width media in a bordered card with the caption below. */
+.jepa-comparison {
+  margin: 2rem 0;
+  border: 1px solid rgb(128 128 128 / 25%);
+  border-radius: 10px;
+  background: var(--global-bg-color, #fff);
+  overflow: hidden;
+}
+
+.jepa-comparison img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 !important;
+}
+
+.jepa-comparison figcaption {
+  padding: 1rem 1.1rem;
+  color: var(--global-text-color-light, #626262);
+  font-size: 0.82rem !important;
+  line-height: 1.6;
+}
+
+/* Objective panels, matching .model-objective in the world-models post. */
+.model-objective {
+  --panel-border: color-mix(in srgb, var(--global-text-color) 22%, var(--global-divider-color));
+  --panel-accent: color-mix(in srgb, var(--global-text-color) 52%, var(--global-divider-color));
+  --panel-background: color-mix(in srgb, var(--global-text-color) 4%, var(--global-bg-color));
+
+  grid-column: text;
+  justify-self: stretch;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  margin: 1.5rem 0;
+  padding: 0.5rem clamp(0.75rem, 2vw, 1.5rem);
+  border: 1px solid var(--panel-border);
+  border-left: 3px solid var(--panel-accent);
+  border-radius: 0.6rem;
+  background: var(--panel-background);
+  overflow-x: auto;
+}
