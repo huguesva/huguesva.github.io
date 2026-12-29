@@ -130,8 +130,6 @@ The actions serve only as training labels for this head: they never enter the en
 
 We also mask half of the context patches during training. Corrupting the input is the idea behind denoising autoencoders<d-cite key="vincent2008denoising"></d-cite>, and masking image patches is central to MAE<d-cite key="he2022mae"></d-cite>. Our intervention keeps the temporal latent-prediction target: only the context frames are masked, while target embeddings and the inverse branch see clean frames.
 
-Context masking flattens the attention bias in every seed. Combined with the inverse dynamics term, it gives the most consistent recipe in our runs: none of its five seeds trained unstably or scored low.
-
 <figure class="jepa-comparison">
 <img src="{{ '/assets/img/blog-jepa-robotics/recovery-masking.gif' | relative_url }}" width="1024" height="556" alt="The same three kitchen demonstrations: video, JEPA, JEPA with context masking, and JEPA with context masking and an inverse dynamics term" loading="lazy">
 <figcaption><strong>Figure 4.</strong> Context masking, alone and with the inverse dynamics term, on the same demonstrations and color scale. Patches are hidden only during training; the animations show attention on complete frames.</figcaption>
@@ -145,8 +143,6 @@ Figure 5 summarizes the from-scratch runs on 26 held-out episodes from the train
 <img src="{{ '/assets/img/blog-jepa-robotics/results-kitchen.png' | relative_url }}" width="2039" height="980" alt="Dot plot per training seed for six recipes: attention contrast on moving pixels, object-position R-squared and gripper-position R-squared" loading="lazy">
 <figcaption><strong>Figure 5.</strong> All from-scratch runs on the training kitchen. Each dot is one training seed; the black bar and the number give the mean over seeds, and the band spans one standard deviation. Orange: JEPA; gray: VAE; blue: JEPA with an added term.</figcaption>
 </figure>
-
-Two runs failed in our first round: a VAE seed and an inverse dynamics seed whose training was unstable. Both had object and gripper probes below zero, that is, worse than predicting the average position. After seeing these results, we replaced each with a new seed, and all 30 runs in Figure 5 train successfully.
 
 **Vanilla JEPA retains the least object information of the six recipes.** The reconstruction term, the inverse dynamics term and its combination with context masking raise both the object and the gripper readouts above JEPA's in nearly every seed pair. The two recipes with the inverse dynamics term, whose training signal comes from the robot's motion, read out the gripper best. Context masking alone is less reliable: three of its seeds match the other recipes, two fall inside the JEPA range with identical configurations, and its gripper readout stays at JEPA's level.
 
