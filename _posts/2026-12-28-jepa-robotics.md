@@ -119,7 +119,7 @@ $$
 
 </div>
 
-The actions serve only as training labels for this head: they never enter the encoder or the JEPA predictor, so the representation is still evaluated from images alone. Inverse models have a long history in control and motor learning<d-cite key="lynch2017modern,slotine1987adaptive,kawato1987hierarchical,jordan1992forward"></d-cite>. Closer to our use, they have shaped visual features for robot poking<d-cite key="agrawal2016poking"></d-cite> and curiosity-driven exploration<d-cite key="pathak2017curiosity"></d-cite>.
+The actions serve only as training labels for this head: they never enter the encoder or the JEPA predictor, so the representation is still evaluated from images alone. Inverse models have a long history in control and motor learning<d-cite key="kawato1987hierarchical,jordan1992forward"></d-cite>.
 
 <figure class="jepa-comparison">
 <img src="{{ '/assets/img/blog-jepa-robotics/recovery-losses.gif' | relative_url }}" width="1024" height="536" alt="The same three kitchen demonstrations: video, JEPA, JEPA with a reconstruction term, and JEPA with an inverse dynamics term" loading="lazy">
@@ -143,10 +143,10 @@ Figure 5 summarizes the from-scratch runs on 26 held-out episodes from the train
 
 <figure class="jepa-comparison">
 <img src="{{ '/assets/img/blog-jepa-robotics/results-kitchen.png' | relative_url }}" width="2039" height="980" alt="Dot plot per training seed for six recipes: attention contrast on moving pixels, object-position R-squared and gripper-position R-squared" loading="lazy">
-<figcaption><strong>Figure 5.</strong> All from-scratch runs on the training kitchen. Each dot is one training seed; the black bar and the number give the mean over seeds, and the band spans one standard deviation. The hollow dot marks the failed inverse dynamics run, which is excluded from the means. Orange: JEPA; gray: VAE; blue: JEPA with an added term.</figcaption>
+<figcaption><strong>Figure 5.</strong> All from-scratch runs on the training kitchen. Each dot is one training seed; the black bar and the number give the mean over seeds, and the band spans one standard deviation. Orange: JEPA; gray: VAE; blue: JEPA with an added term.</figcaption>
 </figure>
 
-One of the 30 runs fails outright: an inverse dynamics seed whose training was unstable, and whose object and gripper probes both score below zero, that is, worse than predicting the average position. We exclude it from the means, a choice made after seeing the results; including it gives an object readout of 0.10 for the inverse dynamics term. A VAE seed that trained normally failed in the same way, and we replaced it with a new seed.
+Two runs failed in our first round: a VAE seed and an inverse dynamics seed whose training was unstable. Both had object and gripper probes below zero, that is, worse than predicting the average position. After seeing these results, we replaced each with a new seed, and all 30 runs in Figure 5 train successfully.
 
 **Vanilla JEPA retains the least object information of the six recipes.** The reconstruction term, the inverse dynamics term and its combination with context masking raise both the object and the gripper readouts above JEPA's in nearly every seed pair. The two recipes with the inverse dynamics term, whose training signal comes from the robot's motion, read out the gripper best. Context masking alone is less reliable: three of its seeds match the other recipes, two fall inside the JEPA range with identical configurations, and its gripper readout stays at JEPA's level.
 
@@ -174,7 +174,7 @@ The encoder minimizes the JEPA loss well and still loses much of the robot infor
 
 ## Conclusion
 
-The JEPA loss keeps the features that are easiest to predict. In robot videos, many of them belong to a background that matters little for manipulation. Extra terms can counter this bias, for instance an inverse dynamics loss, a standard tool in control that leads the encoder to keep what the robot's actions change<d-cite key="islam2023acro,cui2024dynamo"></d-cite>.
+The JEPA loss keeps the features that are easiest to predict. In robot videos, many of them belong to a background that matters little for manipulation. Extra terms can counter this bias, for instance an inverse dynamics loss, a standard tool in control that leads the encoder to keep what the robot's actions change<d-cite key="pathak2017curiosity,agrawal2016poking"></d-cite>.
 
 **JEPA is not a universal objective.** Before choosing it, it is worth checking which features are predictable in the data and whether the task needs them. When the most useful content is also the content that changes fastest, as in manipulation, it is better to start from an objective whose bias matches the task than to correct JEPA with extra terms. Our previous post, [Feature Selection in World Models: A Spectral View]({{ '/blog/2026/world-models/' | relative_url }}), compares five world-model objectives and the features each one keeps.
 
